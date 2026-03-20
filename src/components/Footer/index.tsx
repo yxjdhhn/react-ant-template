@@ -8,8 +8,14 @@ const Footer: React.FC = () => {
       style={{
         background: 'none',
       }}
-      copyright="Powered by Ant Design"
+      copyright="Powered by Ant Design & Customized by allegria"
       links={[
+        {
+          key: 'github',
+          title: <GithubOutlined />,
+          href: 'https://github.com/yxjdhhn/react-ant-template',
+          blankTarget: true,
+        },
         {
           key: 'Ant Design Pro',
           title: 'Ant Design Pro',
@@ -17,15 +23,15 @@ const Footer: React.FC = () => {
           blankTarget: true,
         },
         {
-          key: 'github',
-          title: <GithubOutlined />,
-          href: 'https://github.com/ant-design/ant-design-pro',
-          blankTarget: true,
-        },
-        {
           key: 'Ant Design',
           title: 'Ant Design',
           href: 'https://ant.design',
+          blankTarget: true,
+        },
+        {
+          key: 'Pro Components',
+          title: 'Pro Components',
+          href: 'https://procomponents.ant.design',
           blankTarget: true,
         },
       ]}

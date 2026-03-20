@@ -9,6 +9,9 @@
  *
  * @doc https://umijs.org/docs/guides/proxy
  */
+const DEV_PROXY_TARGET =
+  process.env.DEV_PROXY_TARGET || 'http://127.0.0.1:7001';
+
 export default {
   // 如果需要自定义本地开发服务器  请取消注释按需调整
   // dev: {
@@ -21,6 +24,14 @@ export default {
   //     changeOrigin: true,
   //   },
   // },
+  // MOCK=none 时会启用该代理，方便联调真实后端
+  dev: {
+    '/api/': {
+      target: DEV_PROXY_TARGET,
+      changeOrigin: true,
+      pathRewrite: { '^': '' },
+    },
+  },
   /**
    * @name 详细的代理配置
    * @doc https://github.com/chimurai/http-proxy-middleware

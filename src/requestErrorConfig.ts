@@ -88,9 +88,20 @@ export const errorConfig: RequestConfig = {
   // 请求拦截器
   requestInterceptors: [
     (config: RequestOptions) => {
-      // 拦截请求配置，进行个性化处理。
-      const url = config?.url?.concat('?token=123');
-      return { ...config, url };
+      const token =
+        typeof window !== 'undefined' ? localStorage.getItem('token') : null;
+
+      if (!token) {
+        return config;
+      }
+
+      return {
+        ...config,
+        headers: {
+          ...config.headers,
+          Authorization: `Bearer ${token}`,
+        },
+      };
     },
   ],
 

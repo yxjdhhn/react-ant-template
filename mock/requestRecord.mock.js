@@ -1,14 +1,14 @@
 module.exports = {
   'GET /api/currentUser': {
     data: {
-      name: 'Serati Ma',
+      name: 'Allegria Admin',
       avatar:
         'https://gw.alipayobjects.com/zos/rmsportal/BiazfanxmamNRoxxVxka.png',
       userid: '00000001',
-      email: 'antdesign@alipay.com',
+      email: 'allegria@gmail.com',
       signature: '海纳百川，有容乃大',
       title: '交互专家',
-      group: '蚂蚁金服－某某某事业群－某某平台部－某某技术部－UED',
+      group: 'Allegria Group',
       tags: [
         { key: '0', label: '很有想法的' },
         { key: '1', label: '专注设计' },

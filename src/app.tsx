@@ -18,6 +18,7 @@ import { errorConfig } from './requestErrorConfig';
 const isDev = process.env.NODE_ENV === 'development';
 const isDevOrTest = isDev || process.env.CI;
 const loginPath = '/user/login';
+const API_BASE_URL = process.env.API_BASE_URL || '';
 
 /**
  * @see https://umijs.org/docs/api/runtime-config#getinitialstate
@@ -76,8 +77,9 @@ export const layout: RunTimeLayoutConfig = ({
         <AvatarDropdown>{avatarChildren}</AvatarDropdown>
       ),
     },
+    //增加页面水印
     waterMarkProps: {
-      content: initialState?.currentUser?.name,
+      // content: initialState?.currentUser?.name,
     },
     footerRender: () => <Footer />,
     onPageChange: () => {
@@ -150,6 +152,7 @@ export const layout: RunTimeLayoutConfig = ({
  * @doc https://umijs.org/docs/max/request#配置
  */
 export const request: RequestConfig = {
-  baseURL: isDev ? '' : 'https://proapi.azurewebsites.net',
+  // 默认走相对路径 /api，可配合 mock 或 proxy；需要直连后端时配置 API_BASE_URL
+  baseURL: API_BASE_URL,
   ...errorConfig,
 };
